@@ -10,9 +10,9 @@ libp2p.direct {
         # Spamhaus recommends once per day; 12h is a reasonable compromise
         feed https://www.spamhaus.org/drop/drop.txt format=ip refresh=12h name=spamhaus-drop
         feed https://www.spamhaus.org/drop/dropv6.txt format=ip refresh=12h name=spamhaus-dropv6
-        # URLhaus: malware distribution URLs (IPs extracted)
-        # URLhaus updates every 5 minutes; use their stated minimum
-        feed https://urlhaus.abuse.ch/downloads/text/ format=url refresh=5m name=urlhaus
+        # NetAPI: IPs seen attacking NetAPI honeypot sensors in the last 48 hours
+        # Regenerated hourly, an unchanged list answers If-Modified-Since with 304
+        feed https://netapi.com/api2/netapi-compromised-ips.txt format=ip refresh=1h name=netapi
         # Local allowlist: bypasses all denylists (own infrastructure, feed false positives)
         # file ip-allowlist.txt type=allow
         # Local denylist: quick blocks without waiting for feed updates
