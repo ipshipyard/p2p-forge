@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 ### Fixed
+- The reference `Corefile` and `Corefile.local-dev` no longer fetch the URLhaus text export, which abuse.ch retired on 2026-10-21 (it answers HTTP 410, so the `urlhaus` feed has been failing every 5 minutes). They load the NetAPI compromised IPs list instead, see [docs/denylist.md](docs/denylist.md#recommended).
 
 ## [v0.10.1] - 2026-07-29
 

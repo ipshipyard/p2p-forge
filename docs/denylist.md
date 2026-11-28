@@ -3,7 +3,7 @@
 The denylist plugin prevents misuse of the public DNS and ACME registration services for malicious purposes such as DNS rebinding attacks, malware distribution, or phishing.
 
 > [!TIP]
-> The easiest way to block an IP abusing the p2p-forge service is to report it to one of the [recommended feeds](#recommended) (e.g., URLhaus or Spamhaus).
+> The easiest way to block an IP abusing the p2p-forge service is to report it to one of the [recommended feeds](#recommended) (e.g., Spamhaus).
 
 ## Table of Contents
 
@@ -191,9 +191,9 @@ denylist {
     feed https://www.spamhaus.org/drop/drop.txt format=ip refresh=12h name=spamhaus-drop
     feed https://www.spamhaus.org/drop/dropv6.txt format=ip refresh=12h name=spamhaus-dropv6
 
-    # URLhaus: malware distribution URLs (IPs extracted)
-    # URLhaus updates every 5 minutes; use their stated minimum
-    feed https://urlhaus.abuse.ch/downloads/text/ format=url refresh=5m name=urlhaus
+    # NetAPI: IPs seen attacking NetAPI honeypot sensors in the last 48 hours
+    # Regenerated hourly, an unchanged list answers If-Modified-Since with 304
+    feed https://netapi.com/api2/netapi-compromised-ips.txt format=ip refresh=1h name=netapi
 
     # Local allowlist: bypasses all denylists (own infrastructure, feed false positives)
     file ip-allowlist.txt type=allow
@@ -268,14 +268,15 @@ The [Spamhaus DROP](https://www.spamhaus.org/drop/) (Don't Route Or Peer) list c
 - Minimum allowed: `1h` (more frequent requests may result in IP blocking)
 - Size: ~1.5k prefixes total (2025Q1)
 
-#### URLhaus
+#### NetAPI compromised IPs
 
-[URLhaus](https://urlhaus.abuse.ch/) tracks malware distribution URLs.
+The [NetAPI compromised IPs](https://netapi.com/compromised-ips/) list contains IPv4 addresses seen attacking NetAPI's own honeypot sensors (exploit attempts, brute force, scans for exposed secrets and admin panels) in the last 48 hours. Known research scanners are left out.
 
-- URL: `https://urlhaus.abuse.ch/downloads/text/`
-- Format: `url`
-- Recommended refresh: `5m` (their stated minimum; feeds regenerate every 5 minutes)
-- Size: ~30k IPs extracted from ~100k URLs (most use domains, not IPs) (2025Q1)
+- URL: `https://netapi.com/api2/netapi-compromised-ips.txt`
+- Format: `ip`
+- Recommended refresh: `1h` (the list is regenerated hourly, and an unchanged list keeps its `Last-Modified` and answers `If-Modified-Since` with 304)
+- License: CC BY 4.0
+- Size: ~41k single IPv4 addresses, no ranges (2026Q4)
 
 ### Other (Not Enabled by Default)
 
@@ -287,3 +288,7 @@ FireHOL provides lists for Tor exit nodes and open proxies. These are not enable
 
 - Tor exits: `https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/tor_exits.ipset`
 - Open proxies: `https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_proxies.netset`
+
+#### URLhaus
+
+[URLhaus](https://urlhaus.abuse.ch/) retired its keyless file exports on 2026-10-21: `https://urlhaus.abuse.ch/downloads/text/` now answers HTTP 410. The new export URLs carry a personal abuse.ch Auth-Key in the path, so add one only to a Corefile that is not published.
